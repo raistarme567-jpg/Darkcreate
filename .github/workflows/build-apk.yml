@@ -51,6 +51,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   WHITE_ADMIN_APP_NAME: ${{ github.event.inputs.app_name || vars.WHITE_ADMIN_APP_NAME || 'Dark Create Studio' }}
   WHITE_ADMIN_PACKAGE_ID: ${{ github.event.inputs.package_id || vars.WHITE_ADMIN_PACKAGE_ID || 'com.darkcreate.studio' }}
   VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
@@ -79,24 +80,24 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java JDK 17 (Temurin)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.9'
 
@@ -113,16 +114,16 @@ jobs:
           rm -rf android/app/src/main/assets/public/*
           cp -r dist/* android/app/src/main/assets/public/
           if [ -f capacitor.config.json ] && npx --no-install cap --version >/dev/null 2>&1; then
-            echo "Capacitor CLI detected — syncing Android web assets..."
-            npx cap copy android || echo "Capacitor copy skipped (direct web asset copy already completed)."
+            echo "Capacitor CLI detected — copying web assets to Android..."
+            npx cap copy android || echo "Capacitor copy skipped (direct dist copy already completed)."
           else
-            echo "Web assets copied directly into android/app/src/main/assets/public/."
+            echo "Web bundle copied directly into android/app/src/main/assets/public/."
           fi
 
-      - name: Verify Android Manifest, XML Resources & Source Files
+      - name: Verify Android Gradle, Manifest, XML Resources & Java Source Files
         run: |
           set -euo pipefail
-          echo "Verifying Dark Create Android build identity & resources:"
+          echo "Verifying Dark Create Android build configuration:"
           echo "  App Name:       $WHITE_ADMIN_APP_NAME"
           echo "  Package ID:     $WHITE_ADMIN_PACKAGE_ID"
           echo "  Version Name:   $VERSION_NAME"
@@ -131,13 +132,22 @@ jobs:
           echo "  Build Mode:     $BUILD_MODE"
           test -f android/build.gradle
           test -f android/settings.gradle
+          test -f android/gradle.properties
+          test -f android/gradle/wrapper/gradle-wrapper.properties
           test -f android/app/build.gradle
           test -f android/app/src/main/AndroidManifest.xml
           test -f android/app/src/main/res/xml/file_paths.xml
           test -f android/app/src/main/res/xml/network_security_config.xml
+          test -f android/app/src/main/res/xml/backup_rules.xml
+          test -f android/app/src/main/res/xml/data_extraction_rules.xml
           test -f android/app/src/main/res/values/strings.xml
           test -f android/app/src/main/res/values/styles.xml
+          test -f android/app/src/main/res/values/colors.xml
           test -f android/app/src/main/res/layout/activity_main.xml
+          test -f android/app/src/main/res/mipmap-anydpi/ic_launcher.xml
+          test -f android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml
+          test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           test -f android/app/src/main/java/com/darkcreate/studio/MainActivity.java
           if [ -f android/gradlew ]; then
             chmod +x android/gradlew
@@ -172,7 +182,7 @@ jobs:
               gradle bundleRelease --no-daemon --stacktrace
             fi
           else
-            echo "Notice: Release signing secrets not configured in GitHub Secrets. Skipping signed release build; Debug APK artifact remains available."
+            echo "Notice: Release signing secrets are not configured in GitHub Secrets. Skipping signed release build; Debug APK artifact remains available."
           fi
 
       - name: Collect Compiled APK / AAB Artifacts
@@ -184,7 +194,7 @@ jobs:
           ls -lh build-artifacts/
 
       - name: Upload Compiled APK Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: dark-create-apk-${{ github.event.inputs.job_id || github.run_number }}
           path: |
