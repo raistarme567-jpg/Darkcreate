@@ -1,0 +1,74 @@
+plugins {
+    id 'com.android.application'
+}
+
+def configuredAppName = System.getenv("WHITE_ADMIN_APP_NAME") ?: System.getenv("VITE_ADMIN_APP_NAME") ?: "Dark Create Studio"
+def configuredPackageId = System.getenv("WHITE_ADMIN_PACKAGE_ID") ?: System.getenv("VITE_ADMIN_PACKAGE_ID") ?: "com.darkcreate.studio"
+def configuredVersionName = System.getenv("VERSION_NAME") ?: "1.0.0"
+def configuredVersionCode = (System.getenv("VERSION_CODE") ?: "1").toInteger()
+
+def keystoreFilePath = System.getenv("KEYSTORE_FILE_PATH") ?: ""
+def keystoreStorePassword = System.getenv("KEYSTORE_STORE_PASSWORD") ?: ""
+def keystoreKeyAlias = System.getenv("KEYSTORE_KEY_ALIAS") ?: ""
+def keystoreKeyPassword = System.getenv("KEYSTORE_KEY_PASSWORD") ?: ""
+def hasReleaseKeystore = keystoreFilePath && file(keystoreFilePath).exists() && keystoreStorePassword && keystoreKeyAlias && keystoreKeyPassword
+
+android {
+    namespace "com.darkcreate.studio"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId configuredPackageId
+        minSdk 24
+        targetSdk 34
+        versionCode configuredVersionCode
+        versionName configuredVersionName
+        manifestPlaceholders = [
+            appNameLabel: configuredAppName,
+            appPackageId: configuredPackageId
+        ]
+    }
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                storeFile file(keystoreFilePath)
+                storePassword keystoreStorePassword
+                keyAlias keystoreKeyAlias
+                keyPassword keystoreKeyPassword
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            minifyEnabled false
+            shrinkResources false
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            } else {
+                // Safe fallback to debug signing when release secrets are not provided
+                signingConfig signingConfigs.debug
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
