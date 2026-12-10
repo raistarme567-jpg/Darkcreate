@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dark Create Studio</string>
+    <string name="title_activity_main">Dark Create Studio</string>
+    <string name="package_id">com.darkcreate.studio</string>
+    <string name="custom_url_scheme">com.darkcreate.studio</string>
+    <string name="backup_folder_name">DarkCreateBackups</string>
+    <string name="storage_permission_rationale">Storage access helps Dark Create save a safe backup copy of your projects inside Documents/DarkCreateBackups so your work stays safe even if you reset the app or switch accounts.</string>
+</resources>
