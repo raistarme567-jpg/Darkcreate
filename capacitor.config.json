@@ -1,0 +1,19 @@
+{
+  "appId": "com.darkcreate.studio",
+  "appName": "Dark Create Studio",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "darkcreate.netlify.app",
+      "*.netlify.app",
+      "darkcreate-b.onrender.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}

@@ -1,0 +1,27 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Ignore real local .env files so secrets are never committed to GitHub
+.env
+.env.local
+.env.*.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+backend/.env
+backend/.env.local
+frontend/.env
+frontend/.env.local
+
+# Keep dummy/placeholder .env templates in the repository
+!.env.example
+!.env.template
+!backend/.env.example
+!frontend/.env.example

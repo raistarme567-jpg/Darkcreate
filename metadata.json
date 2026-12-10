@@ -1,0 +1,6 @@
+{
+  "name": "FireScript Studio",
+  "description": "Complete 2D and 3D Game Development Studio featuring Three.js PBR viewports, 3D rigging and keyframe animation studio, drag-and-drop touch HUD controls, AI FireScript generation, and live voice translation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
