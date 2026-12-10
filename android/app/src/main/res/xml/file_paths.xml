@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Internal App Files & Cache -->
+    <files-path name="app_internal_files" path="." />
+    <cache-path name="app_cache_files" path="." />
+
+    <!-- App-Specific External Storage -->
+    <external-files-path name="app_external_files" path="." />
+    <external-cache-path name="app_external_cache" path="." />
+
+    <!-- Dedicated User-Accessible Phone Backup Folders (Documents & Downloads) -->
+    <external-path name="darkcreate_documents_backups" path="Documents/DarkCreateBackups/" />
+    <external-path name="darkcreate_download_backups" path="Download/DarkCreateBackups/" />
+    <external-path name="external_documents" path="Documents/" />
+    <external-path name="external_downloads" path="Download/" />
+</paths>
