@@ -1,0 +1,34 @@
+{
+  "name": "dark-create-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Dark Create Modular Frontend Studio (2D/3D Game & App Engine, Zero-Lag 2GB-12GB+ Streaming, Paid/Free Premium & Admin Console)",
+  "scripts": {
+    "dev": "vite --config ../vite.config.ts",
+    "build": "vite build --config ../vite.config.ts",
+    "lint": "tsc --noEmit -p ../tsconfig.json"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "firebase": "^12.12.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.16.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.183.2",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.183.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "tailwindcss": "^4.1.14",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
