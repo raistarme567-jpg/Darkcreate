@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+# Dark Create Gradle Wrapper Entry Script
+# Delegates to system gradle when executed in CI (gradle/actions/setup-gradle) or local wrapper jar
+set -e
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+else
+  echo "Gradle binary not found in PATH. Install Gradle 8.9 or run via GitHub Actions setup-gradle."
+  exit 1
+fi
