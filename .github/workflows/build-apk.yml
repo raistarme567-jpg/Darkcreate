@@ -1,0 +1,194 @@
+name: Dark Create Android APK Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: 'Dark Create Build Job ID'
+        required: false
+        default: 'manual_dispatch'
+      app_name:
+        description: 'Application Display Name (WHITE_ADMIN_APP_NAME)'
+        required: false
+        default: 'Dark Create Studio'
+      package_id:
+        description: 'Android Package ID (WHITE_ADMIN_PACKAGE_ID)'
+        required: false
+        default: 'com.darkcreate.studio'
+      version_name:
+        description: 'Version Name'
+        required: false
+        default: '1.0.0'
+      version_code:
+        description: 'Version Code'
+        required: false
+        default: '1'
+      target_format:
+        description: 'Target Format (android-apk or android-aab)'
+        required: false
+        default: 'android-apk'
+      keystore_ref:
+        description: 'Opaque Keystore Reference Token'
+        required: false
+        default: 'DEBUG_UNSIGNED_DEFAULT'
+      build_mode:
+        description: 'Build Mode (debug works immediately without secrets; release uses GitHub Secrets)'
+        required: false
+        default: 'debug'
+  push:
+    branches:
+      - main
+    paths:
+      - 'android/**'
+      - 'capacitor.config.json'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dark-create-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WHITE_ADMIN_APP_NAME: ${{ github.event.inputs.app_name || vars.WHITE_ADMIN_APP_NAME || 'Dark Create Studio' }}
+  WHITE_ADMIN_PACKAGE_ID: ${{ github.event.inputs.package_id || vars.WHITE_ADMIN_PACKAGE_ID || 'com.darkcreate.studio' }}
+  VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
+  VERSION_CODE: ${{ github.event.inputs.version_code || '1' }}
+  TARGET_FORMAT: ${{ github.event.inputs.target_format || 'android-apk' }}
+  BUILD_MODE: ${{ github.event.inputs.build_mode || 'debug' }}
+  VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL || 'https://darkcreate-b.onrender.com' }}
+  VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://darkcreate-b.onrender.com' }}
+  VITE_FRONTEND_URL: ${{ vars.VITE_FRONTEND_URL || 'https://darkcreate.netlify.app' }}
+  VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://darkcreate.netlify.app' }}
+  VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY || '' }}
+  VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN || '' }}
+  VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID || '' }}
+  VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET || '' }}
+  VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID || '' }}
+  VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID || '' }}
+  VITE_FIREBASE_MEASUREMENT_ID: ${{ vars.VITE_FIREBASE_MEASUREMENT_ID || '' }}
+  VITE_FIREBASE_DATABASE_URL: ${{ vars.VITE_FIREBASE_DATABASE_URL || '' }}
+  VITE_FIREBASE_FIRESTORE_DATABASE_ID: ${{ vars.VITE_FIREBASE_FIRESTORE_DATABASE_ID || '(default)' }}
+
+jobs:
+  build-android-apk:
+    name: Compile Android APK (Debug & Optional Secret-Signed Release)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Install Dependencies & Build Frontend Web Bundle
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+          npm run build
+          mkdir -p android/app/src/main/assets/public
+          rm -rf android/app/src/main/assets/public/*
+          cp -r dist/* android/app/src/main/assets/public/
+          if [ -f capacitor.config.json ] && npx --no-install cap --version >/dev/null 2>&1; then
+            echo "Capacitor CLI detected — syncing Android web assets..."
+            npx cap copy android || echo "Capacitor copy skipped (direct web asset copy already completed)."
+          else
+            echo "Web assets copied directly into android/app/src/main/assets/public/."
+          fi
+
+      - name: Verify Android Manifest, XML Resources & Source Files
+        run: |
+          set -euo pipefail
+          echo "Verifying Dark Create Android build identity & resources:"
+          echo "  App Name:       $WHITE_ADMIN_APP_NAME"
+          echo "  Package ID:     $WHITE_ADMIN_PACKAGE_ID"
+          echo "  Version Name:   $VERSION_NAME"
+          echo "  Version Code:   $VERSION_CODE"
+          echo "  Target Format:  $TARGET_FORMAT"
+          echo "  Build Mode:     $BUILD_MODE"
+          test -f android/build.gradle
+          test -f android/settings.gradle
+          test -f android/app/build.gradle
+          test -f android/app/src/main/AndroidManifest.xml
+          test -f android/app/src/main/res/xml/file_paths.xml
+          test -f android/app/src/main/res/xml/network_security_config.xml
+          test -f android/app/src/main/res/values/strings.xml
+          test -f android/app/src/main/res/values/styles.xml
+          test -f android/app/src/main/res/layout/activity_main.xml
+          test -f android/app/src/main/java/com/darkcreate/studio/MainActivity.java
+          if [ -f android/gradlew ]; then
+            chmod +x android/gradlew
+          fi
+
+      - name: Build Debug / Test APK (Works Immediately Without Secrets)
+        working-directory: android
+        run: |
+          set -euo pipefail
+          gradle assembleDebug --no-daemon --stacktrace
+          if [ "$TARGET_FORMAT" = "android-aab" ]; then
+            gradle bundleDebug --no-daemon --stacktrace
+          fi
+
+      - name: Optional Secret-Signed Release Build (When build_mode=release & Secrets Exist)
+        if: ${{ (github.event.inputs.build_mode || 'debug') == 'release' }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+        working-directory: android
+        run: |
+          set -euo pipefail
+          trap 'rm -f release-keystore.jks' EXIT
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] && [ -n "${KEYSTORE_STORE_PASSWORD:-}" ] && [ -n "${KEYSTORE_KEY_ALIAS:-}" ] && [ -n "${KEYSTORE_KEY_PASSWORD:-}" ]; then
+            echo "GitHub Actions signing secrets detected — compiling signed Release build..."
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release-keystore.jks
+            export KEYSTORE_FILE_PATH="$PWD/release-keystore.jks"
+            gradle assembleRelease --no-daemon --stacktrace
+            if [ "$TARGET_FORMAT" = "android-aab" ]; then
+              gradle bundleRelease --no-daemon --stacktrace
+            fi
+          else
+            echo "Notice: Release signing secrets not configured in GitHub Secrets. Skipping signed release build; Debug APK artifact remains available."
+          fi
+
+      - name: Collect Compiled APK / AAB Artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p build-artifacts
+          find android/app/build/outputs/apk -type f -name "*.apk" -exec cp {} build-artifacts/ \; || true
+          find android/app/build/outputs/bundle -type f -name "*.aab" -exec cp {} build-artifacts/ \; || true
+          ls -lh build-artifacts/
+
+      - name: Upload Compiled APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dark-create-apk-${{ github.event.inputs.job_id || github.run_number }}
+          path: |
+            build-artifacts/*.apk
+            build-artifacts/*.aab
+          if-no-files-found: error
+          retention-days: 14
