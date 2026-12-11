@@ -130,28 +130,33 @@ jobs:
           echo "  Version Code:   $VERSION_CODE"
           echo "  Target Format:  $TARGET_FORMAT"
           echo "  Build Mode:     $BUILD_MODE"
-          test -f android/build.gradle || { echo "MISSING: ..."; exit 1; } 
-          test -f android/settings.gradle || { echo "MISSING: ..."; exit 1; } 
-          test -f android/gradle.properties || { echo "MISSING: ..."; exit 1; } 
-          test -f android/gradle/wrapper/gradle-wrapper.properties || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/build.gradle || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/AndroidManifest.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/xml/file_paths.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/xml/network_security_config.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/xml/backup_rules.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/xml/data_extraction_rules.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/values/strings.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/values/styles.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/values/colors.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/layout/activity_main.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/mipmap-anydpi/ic_launcher.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml || { echo "MISSING: ..."; exit 1; } 
-          test -f android/app/src/main/java/com/darkcreate/studio/MainActivity.java || { echo "MISSING: ..."; exit 1; } 
-          if [ -f android/gradlew ]; then
-            chmod +x android/gradlew
-          fi
+                 for f in \
+            "android/build.gradle" \
+            "android/settings.gradle" \
+            "android/gradle.properties" \
+            "android/gradle/wrapper/gradle-wrapper.properties" \
+            "android/app/build.gradle" \
+            "android/app/src/main/AndroidManifest.xml" \
+            "android/app/src/main/res/xml/file_paths.xml" \
+            "android/app/src/main/res/xml/network_security_config.xml" \
+            "android/app/src/main/res/xml/backup_rules.xml" \
+            "android/app/src/main/res/xml/data_extraction_rules.xml" \
+            "android/app/src/main/res/values/strings.xml" \
+            "android/app/src/main/res/values/styles.xml" \
+            "android/app/src/main/res/values/colors.xml" \
+            "android/app/src/main/res/layout/activity_main.xml" \
+            "android/app/src/main/res/mipmap-anydpi/ic_launcher.xml" \
+            "android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" \
+            "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" \
+            "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" \
+            "android/app/src/main/java/com/darkcreate/studio/MainActivity.java"; do
+            if [ ! -f "$f" ]; then
+              echo "MISSING: $f"
+              exit 1
+            fi
+            echo "FOUND: $f"
+          done
+
 
       - name: Build Debug / Test APK (Works Immediately Without Secrets)
         working-directory: android
