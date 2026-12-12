@@ -62,7 +62,7 @@ export default defineConfig(({mode}) => {
       resolved = 'https://darkcreate-b.onrender.com';
     }
     if (!resolved && viteKey === 'VITE_FRONTEND_URL') {
-      resolved = 'https://darkcreate.netlify.app';
+      resolved = 'https://darkcreate.netlify.app/';
     }
     if (resolved) {
       definePublicEnv[`import.meta.env.${viteKey}`] = JSON.stringify(resolved);
