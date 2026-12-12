@@ -1,6 +1,6 @@
 import type { FirebaseWebConfig, ProviderAuthDomains } from '../services/ConnectorCodecService';
 
-export const DEFAULT_PUBLIC_FRONTEND_URL = 'https://darkcreate.netlify.app';
+export const DEFAULT_PUBLIC_FRONTEND_URL = 'https://darkcreate.netlify.app/';
 export const DEFAULT_PUBLIC_BACKEND_URL = 'https://darkcreate-b.onrender.com';
 
 /**
