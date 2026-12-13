@@ -2987,7 +2987,7 @@ export function createGameObjectFromEngineNode(
       oneShot: node.nodeClass === 'Timer' ? false : undefined,
       autostart: node.nodeClass === 'Timer' ? true : undefined,
       endpointUrl:
-        node.nodeClass === 'HTTPRequest' ? 'https://api.darkcreate.studio/v1/status' : undefined,
+        node.nodeClass === 'HTTPRequest' ? 'https://darkcreate-b.onrender.com' : undefined,
       ikChainLength:
         node.nodeClass.includes('IK') || node.nodeClass.includes('Bone') ? 3 : undefined,
       ikIterations: node.nodeClass.includes('IK') ? 12 : undefined,
