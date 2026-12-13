@@ -75,7 +75,7 @@ export const AdBuilderModal: React.FC = () => {
     activePlatformAds[0]?.id || ''
   );
   const [inAppLinkUrl, setInAppLinkUrl] = useState(
-    activePlatformAds[0]?.linkUrl || 'https://darkcreate.studio'
+    activePlatformAds[0]?.linkUrl || 'https://darkcreate.netlify.app/'
   );
   const [inAppMediaUrl, setInAppMediaUrl] = useState<string>(
     activePlatformAds[0]?.photoUrl || ''
@@ -98,7 +98,7 @@ export const AdBuilderModal: React.FC = () => {
     const found = platformAds.find((a) => a.id === adId);
     if (found) {
       setAdName(found.name.replace(/\s+/g, '_'));
-      setInAppLinkUrl(found.linkUrl || 'https://darkcreate.studio');
+      setInAppLinkUrl(found.linkUrl || 'https://darkcreate.netlify.app/');
       setInAppMediaUrl(found.photoUrl || '');
       setInAppVideoUrl(found.videoUrl || '');
     }
@@ -187,8 +187,8 @@ export const AdBuilderModal: React.FC = () => {
     }
     const urlCheck = securityGuardService.validateExternalUrl(inAppLinkUrl);
     const safeLink = urlCheck.allowed
-      ? urlCheck.normalizedUrl || 'https://darkcreate.studio'
-      : 'https://darkcreate.studio';
+      ? urlCheck.normalizedUrl || 'https://darkcreate.netlify.app/'
+      : 'https://darkcreate.netlify.app/';
     const hasPhoto = Boolean(inAppMediaUrl);
     const hasVideo = Boolean(inAppVideoUrl);
     return {
@@ -236,7 +236,7 @@ export const AdBuilderModal: React.FC = () => {
     } else if (setupMode === 'in_app') {
       const check = securityGuardService.validateExternalUrl(inAppLinkUrl);
       if (!check.allowed) {
-        setInAppLinkUrl('https://darkcreate.studio');
+        setInAppLinkUrl('https://darkcreate.netlify.app/');
         fixedCount++;
       }
       if (!inAppMediaUrl && !inAppVideoUrl && activePlatformAds.length > 0) {
@@ -299,7 +299,7 @@ export const AdBuilderModal: React.FC = () => {
       } else {
         const urlCheck = securityGuardService.validateExternalUrl(repairedConfig.linkUrl || '');
         if (!urlCheck.allowed) {
-          repairedConfig.linkUrl = 'https://darkcreate.studio';
+          repairedConfig.linkUrl = 'https://darkcreate.netlify.app/';
           changed = true;
         }
       }
@@ -696,7 +696,7 @@ export const AdBuilderModal: React.FC = () => {
                 <input
                   value={inAppLinkUrl}
                   onChange={(e) => setInAppLinkUrl(e.target.value)}
-                  placeholder="https://darkcreate.studio"
+                  placeholder="https://darkcreate.netlify.app/"
                   className="w-full bg-[#0F141E] border border-[#2A3347] rounded-lg px-3 py-2 text-xs text-cyan-200 outline-none"
                 />
               </div>
