@@ -62,7 +62,7 @@ export const LiveStreamModal: React.FC = () => {
     youtubeAccount.lastStreamHashtags || '#DarkCreate #IndieGame #LivePlay'
   );
   const [streamLink, setStreamLink] = useState(
-    youtubeAccount.lastStreamLink || 'https://darkcreate.app/play'
+    youtubeAccount.lastStreamLink || 'https://darkcreate.netlify.app/play'
   );
 
   const [connectPopupOpen, setConnectPopupOpen] = useState(false);
