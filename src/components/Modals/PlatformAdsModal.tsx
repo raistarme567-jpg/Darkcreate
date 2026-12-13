@@ -257,7 +257,7 @@ export const PlatformAdsModal: React.FC = () => {
     const created = addPlatformAd({
       name: slotTitle,
       description: `${formatTargetTypeLabel(target.targetType)} · ${formatAdLabel(idSlotFormat)} placement`,
-      linkUrl: target.linkUrl || 'https://darkcreate.studio',
+      linkUrl: target.linkUrl || 'https://darkcreate.netlify.app/',
       format: idSlotFormat,
       targetType: target.targetType,
       projectId: target.projectId,
