@@ -495,7 +495,7 @@ export const AdminFileModal: React.FC = React.memo(() => {
       setAdminAdError('Enter an Admin Ad Name.');
       return;
     }
-    let resolvedLink = 'https://darkcreate.studio';
+    let resolvedLink = 'https://darkcreate.netlify.app/';
     if (adminAdLinkUrl.trim() && adminAdLinkUrl.trim() !== 'https://') {
       const urlCheck = validateAdTargetUrl(adminAdLinkUrl);
       if (!urlCheck.allowed) {
@@ -2573,7 +2573,7 @@ export const AdminFileModal: React.FC = React.memo(() => {
                             type="url"
                             value={adminAdLinkUrl}
                             onChange={(e) => setAdminAdLinkUrl(e.target.value)}
-                            placeholder="https://darkcreate.studio"
+                            placeholder="https://darkcreate.netlify.app/"
                             className="w-full bg-[#111624] border border-[#263047] rounded-lg px-3 py-2 text-white outline-none focus:border-[#D4AF37]"
                           />
                         </label>
