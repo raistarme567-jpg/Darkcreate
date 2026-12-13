@@ -40,9 +40,9 @@ const PUBLIC_ENV_BRIDGE_MAP: Array<[string, string[]]> = [
     'VITE_FIREBASE_GITHUB_AUTH_DOMAIN',
     ['VITE_FIREBASE_GITHUB_AUTH_DOMAIN', 'FIREBASE_GITHUB_AUTH_DOMAIN'],
   ],
-  ['VITE_FRONTEND_URL', ['VITE_FRONTEND_URL', 'FRONTEND_URL']],
-  ['VITE_BACKEND_URL', ['VITE_BACKEND_URL']],
-  ['VITE_API_BASE_URL', ['VITE_API_BASE_URL']],
+  ['https://darkcreate.netlify.app/', ['https://darkcreate.netlify.app/', 'https://darkcreate.netlify.app/']],
+  ['https://darkcreate-b.onrender.com', ['https://darkcreate-b.onrender.com']],
+  ['https://darkcreate-b.onrender.com', ['https://darkcreate-b.onrender.com']],
 ];
 
 export default defineConfig(({mode}) => {
