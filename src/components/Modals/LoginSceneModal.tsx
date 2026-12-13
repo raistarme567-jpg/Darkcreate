@@ -148,10 +148,7 @@ export const LoginSceneModal: React.FC = () => {
     const onMessage = (event: MessageEvent) => {
       const origin = event.origin || '';
       const isTrusted =
-        origin === window.location.origin ||
-        origin.includes('localhost') ||
-        origin.endsWith('.run.app');
-      if (!isTrusted) return;
+        origin === window.location.origin || origin.includes('localhost') || origin.endsWith('.run.app')
 
       const payload = event.data as {
         type?: string;
