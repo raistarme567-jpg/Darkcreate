@@ -383,7 +383,7 @@ class MorningSyncSchedulerService {
       const adminSectionUpdate: NonNullable<DailyMorningSyncSnapshot['adminSectionUpdate']> = {
         verifiedChainPath: String(
           rawAdmin.verifiedChainPath ||
-            'https://darkcreate.netlify.app -> https://darkcreate-b.onrender.com -> Firebase'
+            'https://darkcreate.netlify.app/ -> https://darkcreate-b.onrender.com -> Firebase'
         ),
         workflowFileName: String(rawAdmin.workflowFileName || 'build-apk.yml'),
         adminAppName: String(rawAdmin.adminAppName || 'Dark Create Studio'),
