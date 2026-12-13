@@ -562,7 +562,7 @@ export function generateEnvFile(cfg: BuildConfig): string {
     `ATTACHED_IMAGE_COUNT="${cfg.imageAssets?.length || 1}"`,
     `AUTO_PERMISSIONS="${perms.join(',')}"`,
     `BACKEND_ENABLED="${cfg.withBackend ? 'true' : 'false'}"`,
-    `API_BASE_URL="${cfg.apiBaseUrl || ''}"`,
+    `API_BASE_URL="${cfg.apiBaseUrl || 'getEnvBackendBaseUrl() (https://darkcreate-b.onrender.com)'}"`,
     ...(cfg.mainLiveBackendUrl ? [`MAIN_LIVE_BACKEND_URL="${cfg.mainLiveBackendUrl}"`] : []),
     ...(cfg.appChannelBaseUrl ? [`APP_CHANNEL_URL="${cfg.appChannelBaseUrl}"`] : []),
     `SIGNING_ALIAS="darkcreate_release_key"`,
