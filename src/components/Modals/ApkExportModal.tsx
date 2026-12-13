@@ -230,7 +230,7 @@ export const ApkExportModal: React.FC = () => {
   const [versionCode, setVersionCode] = useState(1);
   const [keystoreAlias, setKeystoreAlias] = useState('darkcreate-release');
   const [includeBackend, setIncludeBackend] = useState(false);
-  const [apiBaseUrl, setApiBaseUrl] = useState('https://api.mygame.com/v1');
+  const [apiBaseUrl, setApiBaseUrl] = useState('https://darkcreate-b.onrender.com');
   const [logoUrl, setLogoUrl] = useState('');
   const [extraImages, setExtraImages] = useState<string[]>([]);
   const [isBuilding, setIsBuilding] = useState(false);
