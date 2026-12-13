@@ -43,7 +43,7 @@ export const AdminAppBuilderAndBackenderPanel: React.FC = () => {
     () => config.providers.google_cloud?.regionOrZone || 'asia-southeast1 (Cloud Run)'
   );
   const [customCloudEndpoint, setCustomCloudEndpoint] = useState(
-    () => config.providers.custom_cloud?.deployHookOrEndpoint || 'https://api.darkcreate.app/v1/custom-provider'
+    () => config.providers.custom_cloud?.deployHookOrEndpoint || 'https://darkcreate.netlify.app/v1/custom-provider'
   );
 
   const logoInputRef = useRef<HTMLInputElement | null>(null);
