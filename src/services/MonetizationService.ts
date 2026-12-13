@@ -282,10 +282,10 @@ export function buildInviteLinkUrl(inviteCode: string): string {
     const origin =
       typeof window !== 'undefined' && window.location?.origin
         ? window.location.origin.replace(/\/+$/, '')
-        : 'https://darkcreate.studio';
+        : 'https://darkcreate.netlify.app/';
     return `${origin}/invite/${clean}`;
   } catch {
-    return 'https://darkcreate.studio/invite/CREATOR';
+    return 'https://darkcreate.netlify.app/invite/CREATOR';
   }
 }
 
@@ -389,7 +389,7 @@ export function generateEmbedAdCodeSnippet(params: {
   const safeTitle = (params.adName || 'Dark Create Ad').replace(/[<>"'&]/g, '');
   const safeHref = /^https?:\/\//i.test(params.linkUrl || '')
     ? params.linkUrl!.replace(/"/g, '%22')
-    : 'https://darkcreate.studio';
+    : 'https://darkcreate.netlify.app/';
 
   return `<div class="darkcreate-ad-slot" data-dc-ad-id="${adId}" data-dc-app-id="${appId}" data-dc-project-id="${projId}" data-dc-format="${fmt}">
   <a href="${safeHref}" target="_blank" rel="noopener noreferrer" onclick="window.parent.postMessage({type:'DARK_CREATE_AD_EVENT',eventType:'click',adId20:'${adId}',userAppId:'${appId}',projectId:'${projId}'},'*')">
